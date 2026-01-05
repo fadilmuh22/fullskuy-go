@@ -1,0 +1,20 @@
+package view
+
+import "github.com/fadilmuh22/fullskuy/internal/view/layout"
+
+templ Index(isAuthenticated bool) {
+	@layout.Main("Welcome", isAuthenticated) {
+		<div class="flex items-center justify-center h-screen">
+			<div class="text-center">
+				<h1 class="text-4xl font-bold mb-4">Welcome to Fullskuy</h1>
+				<p class="text-lg mb-8">The best platform to share your thoughts.</p>
+				if !isAuthenticated {
+					<div>
+						<a href="/login" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded mr-4">Login</a>
+						<a href="/register" class="bg-gray-500 hover:bg-gray-700 text-white font-bold py-2 px-4 rounded">Register</a>
+					</div>
+				}
+			</div>
+		</div>
+	}
+}

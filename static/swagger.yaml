@@ -1,0 +1,486 @@
+basePath: /api
+consumes:
+    - application/json
+definitions:
+    Post:
+        properties:
+            ID:
+                format: uuid
+                type: string
+            description:
+                type: string
+                x-go-name: Description
+            name:
+                type: string
+                x-go-name: Name
+            price:
+                format: double
+                type: number
+                x-go-name: Price
+            stock:
+                format: int64
+                type: integer
+                x-go-name: Stock
+            user:
+                $ref: '#/definitions/User'
+            user_id:
+                format: uuid
+                type: string
+                x-go-name: UserID
+        type: object
+        x-go-package: github.com/fadilmuh22/fullskuy/internal/model
+    PostBody:
+        properties:
+            description:
+                type: string
+                x-go-name: Description
+            name:
+                type: string
+                x-go-name: Name
+            price:
+                format: double
+                type: number
+                x-go-name: Price
+            stock:
+                format: int64
+                type: integer
+                x-go-name: Stock
+        type: object
+        x-go-package: github.com/fadilmuh22/fullskuy/doc
+    PostClean:
+        properties:
+            ID:
+                format: uuid
+                type: string
+            description:
+                type: string
+                x-go-name: Description
+            name:
+                type: string
+                x-go-name: Name
+            price:
+                format: double
+                type: number
+                x-go-name: Price
+            stock:
+                format: int64
+                type: integer
+                x-go-name: Stock
+            user:
+                $ref: '#/definitions/User'
+                properties:
+                    ID:
+                        format: uuid
+                        type: string
+                    email:
+                        type: string
+                        x-go-name: Email
+                    is_admin:
+                        type: boolean
+                        x-go-name: IsAdmin
+                    name:
+                        type: string
+                        x-go-name: Name
+                    password:
+                        type: string
+                        x-go-name: Password
+                type: object
+            user_id:
+                format: uuid
+                type: string
+                x-go-name: UserID
+        type: object
+        x-go-package: github.com/fadilmuh22/fullskuy/doc
+    User:
+        properties:
+            ID:
+                format: uuid
+                type: string
+            email:
+                type: string
+                x-go-name: Email
+            is_admin:
+                type: boolean
+                x-go-name: IsAdmin
+            name:
+                type: string
+                x-go-name: Name
+            password:
+                type: string
+                x-go-name: Password
+            products:
+                items:
+                    $ref: '#/definitions/Post'
+                type: array
+                x-go-name: Posts
+        type: object
+        x-go-package: github.com/fadilmuh22/fullskuy/internal/model
+    UserBody:
+        properties:
+            email:
+                type: string
+                x-go-name: Email
+            is_admin:
+                type: boolean
+                x-go-name: IsAdmin
+            name:
+                type: string
+                x-go-name: Name
+            password:
+                type: string
+                x-go-name: Password
+        type: object
+        x-go-package: github.com/fadilmuh22/fullskuy/doc
+    UserClean:
+        properties:
+            ID:
+                format: uuid
+                type: string
+            email:
+                type: string
+                x-go-name: Email
+            is_admin:
+                type: boolean
+                x-go-name: IsAdmin
+            name:
+                type: string
+                x-go-name: Name
+            password:
+                type: string
+                x-go-name: Password
+        type: object
+        x-go-package: github.com/fadilmuh22/fullskuy/doc
+info:
+    description: Documentation of our fullskuy API.
+    title: fullskuy.
+    version: 1.0.0
+paths:
+    /auth/login:
+        post:
+            operationId: login
+            parameters:
+                - in: body
+                  name: Body
+                  schema:
+                    properties:
+                        email:
+                            description: The username
+                            type: string
+                            x-go-name: Email
+                        password:
+                            description: The password
+                            type: string
+                            x-go-name: Password
+                    required:
+                        - email
+                        - password
+                    type: object
+            responses:
+                "200":
+                    $ref: '#/responses/loginRegisterResponse'
+            summary: Login.
+            tags:
+                - auth
+    /auth/me:
+        get:
+            operationId: me
+            responses:
+                "200":
+                    $ref: '#/responses/meResponse'
+            summary: Get current user.
+            tags:
+                - auth
+    /auth/register:
+        post:
+            operationId: register
+            parameters:
+                - in: body
+                  name: Body
+                  schema:
+                    $ref: '#/definitions/UserBody'
+            responses:
+                "200":
+                    $ref: '#/responses/loginRegisterResponse'
+            summary: Register.
+            tags:
+                - auth
+    /product:
+        get:
+            operationId: listPosts
+            responses:
+                "200":
+                    $ref: '#/responses/productsResponse'
+            summary: List all products.
+            tags:
+                - product
+        post:
+            operationId: createPost
+            parameters:
+                - in: body
+                  name: Body
+                  schema:
+                    $ref: '#/definitions/PostBody'
+            responses:
+                "200":
+                    $ref: '#/responses/productResponse'
+            summary: Create a new product.
+            tags:
+                - product
+    /product/{id}:
+        delete:
+            operationId: deletePost
+            parameters:
+                - format: int64
+                  in: path
+                  name: id
+                  required: true
+                  type: integer
+                  x-go-name: ID
+            responses:
+                "200":
+                    $ref: '#/responses/productResponse'
+            summary: Delete a product by id.
+            tags:
+                - product
+        get:
+            operationId: getPost
+            parameters:
+                - format: int64
+                  in: path
+                  name: id
+                  required: true
+                  type: integer
+                  x-go-name: ID
+            responses:
+                "200":
+                    $ref: '#/responses/productResponse'
+            summary: Get a product by id.
+            tags:
+                - product
+        put:
+            operationId: updatePost
+            parameters:
+                - format: uuid
+                  in: path
+                  name: id
+                  required: true
+                  type: string
+                  x-go-name: ID
+                - in: body
+                  name: Body
+                  schema:
+                    $ref: '#/definitions/PostBody'
+            responses:
+                "200":
+                    $ref: '#/responses/productResponse'
+            summary: Update a product by id.
+            tags:
+                - product
+    /user:
+        get:
+            operationId: listUsers
+            responses:
+                "200":
+                    $ref: '#/responses/usersResponse'
+            summary: List all users.
+            tags:
+                - user
+        post:
+            operationId: createUser
+            parameters:
+                - in: body
+                  name: Body
+                  schema:
+                    $ref: '#/definitions/UserBody'
+            responses:
+                "200":
+                    $ref: '#/responses/userResponse'
+            summary: Create a new user.
+            tags:
+                - user
+    /user/{id}:
+        delete:
+            operationId: deleteUser
+            parameters:
+                - format: uuid
+                  in: path
+                  name: id
+                  required: true
+                  type: string
+                  x-go-name: ID
+            responses:
+                "200":
+                    $ref: '#/responses/userResponse'
+            summary: Delete a user by id.
+            tags:
+                - user
+        get:
+            operationId: getUser
+            parameters:
+                - format: uuid
+                  in: path
+                  name: id
+                  required: true
+                  type: string
+                  x-go-name: ID
+            responses:
+                "200":
+                    $ref: '#/responses/userResponse'
+            summary: Get a user by id.
+            tags:
+                - user
+        put:
+            operationId: updateUser
+            parameters:
+                - format: uuid
+                  in: path
+                  name: id
+                  required: true
+                  type: string
+                  x-go-name: ID
+                - in: body
+                  name: Body
+                  schema:
+                    $ref: '#/definitions/UserBody'
+            responses:
+                "200":
+                    $ref: '#/responses/userResponse'
+            summary: Update a user by id.
+            tags:
+                - user
+produces:
+    - application/json
+responses:
+    loginRegisterResponse:
+        description: ""
+        schema:
+            properties:
+                data:
+                    properties:
+                        ID:
+                            format: uuid
+                            type: string
+                        email:
+                            type: string
+                            x-go-name: Email
+                        is_admin:
+                            type: boolean
+                            x-go-name: IsAdmin
+                        name:
+                            type: string
+                            x-go-name: Name
+                        password:
+                            type: string
+                            x-go-name: Password
+                        token:
+                            description: The token
+                            type: string
+                            x-go-name: Token
+                    type: object
+                    x-go-name: Data
+                message:
+                    type: string
+                    x-go-name: Message
+                status:
+                    type: boolean
+                    x-go-name: Success
+            type: object
+    meResponse:
+        description: ""
+        schema:
+            properties:
+                data:
+                    properties:
+                        ID:
+                            format: uuid
+                            type: string
+                        email:
+                            type: string
+                            x-go-name: Email
+                        is_admin:
+                            type: boolean
+                            x-go-name: IsAdmin
+                        name:
+                            type: string
+                            x-go-name: Name
+                        password:
+                            type: string
+                            x-go-name: Password
+                    type: object
+                    x-go-name: Data
+                message:
+                    type: string
+                    x-go-name: Message
+                status:
+                    type: boolean
+                    x-go-name: Success
+            type: object
+    productResponse:
+        description: ""
+        schema:
+            properties:
+                data:
+                    $ref: '#/definitions/PostClean'
+                    x-go-name: Data
+                message:
+                    type: string
+                    x-go-name: Message
+                status:
+                    type: boolean
+                    x-go-name: Success
+            type: object
+    productsResponse:
+        description: ""
+        schema:
+            properties:
+                Data:
+                    items:
+                        $ref: '#/definitions/PostClean'
+                    type: array
+                data:
+                    x-go-name: Data
+                message:
+                    type: string
+                    x-go-name: Message
+                status:
+                    type: boolean
+                    x-go-name: Success
+            type: object
+    userResponse:
+        description: ""
+        schema:
+            properties:
+                data:
+                    $ref: '#/definitions/UserClean'
+                    x-go-name: Data
+                message:
+                    type: string
+                    x-go-name: Message
+                status:
+                    type: boolean
+                    x-go-name: Success
+            type: object
+    usersResponse:
+        description: ""
+        schema:
+            properties:
+                data:
+                    items:
+                        $ref: '#/definitions/UserClean'
+                    type: array
+                    x-go-name: Data
+                message:
+                    type: string
+                    x-go-name: Message
+                status:
+                    type: boolean
+                    x-go-name: Success
+            type: object
+security:
+    - api_key: []
+securityDefinitions:
+    api_key:
+        in: header
+        name: Authorization
+        type: apiKey
+swagger: "2.0"

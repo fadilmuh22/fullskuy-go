@@ -1,0 +1,36 @@
+package view
+
+import "github.com/fadilmuh22/fullskuy/internal/view/layout"
+
+templ NewPost(isAuthenticated bool) {
+	@layout.Main("New Post", isAuthenticated) {
+		<div class="container mx-auto px-4">
+			<h1 class="text-3xl font-bold my-4">New Post</h1>
+			<form class="bg-white shadow-md rounded px-8 pt-6 pb-8 mb-4" action="/cms/new" method="POST">
+				<div class="mb-4">
+					<label class="block text-gray-700 text-sm font-bold mb-2" for="title">
+						Title
+					</label>
+					<input class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" id="title" name="title" type="text" placeholder="Title" required/>
+				</div>
+				<div class="mb-4">
+					<label class="block text-gray-700 text-sm font-bold mb-2" for="name">
+						Name
+					</label>
+					<input class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" id="name" name="name" type="text" placeholder="Name" required/>
+				</div>
+				<div class="mb-6">
+					<label class="block text-gray-700 text-sm font-bold mb-2" for="description">
+						Description
+					</label>
+					<textarea class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 mb-3 leading-tight focus:outline-none focus:shadow-outline" id="description" name="description" placeholder="Description"></textarea>
+				</div>
+				<div class="flex items-center justify-between">
+					<button class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline" type="submit">
+						Create Post
+					</button>
+				</div>
+			</form>
+		</div>
+	}
+}

@@ -1,0 +1,17 @@
+*.exe
+*.swp
+.DS_Store
+.coverage/
+.idea/
+.vimrc
+.vscode/
+_dist/
+bin/
+vendor/
+.env
+tmp/
+node_modules/
+
+*_templ.go
+
+*.db
